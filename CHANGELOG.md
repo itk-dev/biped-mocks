@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- Profitability calculator prototype, served as a static iframe from `public/profitability-calculator/`
+- Prototype switcher dropdown in the mock banner for navigating between independent prototypes
 - Chairman quote blockquote section on Sol over Brabrand article (placeholder text)
 - Informational note below the iframe on Sol over Brabrand article
 - Plain question mark icon in the FAQ page badge (replacing circle icon)

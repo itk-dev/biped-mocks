@@ -8,6 +8,7 @@ import SolOverBrabrandPage from '../pages/SolOverBrabrandPage.vue'
 import FaqPage from '../pages/FaqPage.vue'
 import VideoGuidePage from '../pages/VideoGuidePage.vue'
 import DigitalTwinPage from '../pages/DigitalTwinPage.vue'
+import ProfitabilityCalculatorPage from '../pages/ProfitabilityCalculatorPage.vue'
 
 const routes = [
   { path: '/', name: 'home', component: HomePage },
@@ -19,6 +20,12 @@ const routes = [
   { path: '/articles/faq', name: 'articles-faq', component: FaqPage },
   { path: '/articles/video-guide', name: 'articles-video-guide', component: VideoGuidePage },
   { path: '/register', name: 'register', component: RegisterPage, meta: { standalone: true } },
+  {
+    path: '/profitability-calculator',
+    name: 'profitability-calculator',
+    component: ProfitabilityCalculatorPage,
+    meta: { standalone: true },
+  },
   // Redirects for old routes
   { path: '/storytelling', redirect: '/articles/storytelling' },
   { path: '/dataset/brabrand-solar', redirect: '/articles/brabrand-solar' },

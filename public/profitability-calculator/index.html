@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Profitability calculator — Prototype</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-bg"></div>
+
+    <div class="modal" role="dialog" aria-labelledby="modal-title">
+      <div class="card">
+        <div class="card-loader" aria-hidden="true"></div>
+
+        <div class="card-body">
+          <h3 id="modal-title" class="title">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <polyline points="3 17 9 11 13 15 21 7" />
+              <polyline points="14 7 21 7 21 14" />
+            </svg>
+            <span>Profitability calculator</span>
+          </h3>
+
+          <div class="wizard" id="wizard">
+            <!-- Step 1: Profile -->
+            <section class="step" data-step="profile" data-active="true">
+              <div class="step-header" role="button" tabindex="0" aria-expanded="true">
+                <span class="step-bullet"></span>
+                <span class="step-heading">
+                  <span class="step-title">Profile</span>
+                  <span class="step-subtitle" id="active-profile">Private</span>
+                </span>
+                <span class="step-spacer"></span>
+                <button
+                  type="button"
+                  class="help-btn"
+                  aria-label="Toggle help"
+                  aria-expanded="true"
+                >
+                  <svg class="icon icon-solid" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 4.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5Zm1.25 11h-2.5a.75.75 0 0 1 0-1.5h.5v-4h-.5a.75.75 0 0 1 0-1.5h1.5a.75.75 0 0 1 .75.75v4.75h.25a.75.75 0 0 1 0 1.5Z" fill="currentColor" stroke="none"/>
+                  </svg>
+                </button>
+                <span class="step-chevron"></span>
+              </div>
+              <div class="step-body">
+                <div class="help-block">
+                  Choose the profile that best fits your situation. The inputs in
+                  the following steps will be adapted to your selection.
+                </div>
+
+                <div class="profile-grid" role="radiogroup" aria-label="Profile">
+                  <label class="profile-card" data-profile="private">
+                    <input type="radio" name="profile" value="private" checked />
+                    <div class="profile-card-inner">
+                      <svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M3 11 12 4 21 11" />
+                        <path d="M5 10 V20 H19 V10" />
+                        <path d="M10 20 V14 H14 V20" />
+                      </svg>
+                      <div class="profile-name">Private</div>
+                      <div class="profile-desc">Household / single family home</div>
+                    </div>
+                  </label>
+                  <label class="profile-card" data-profile="company">
+                    <input type="radio" name="profile" value="company" />
+                    <div class="profile-card-inner">
+                      <svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true">
+                        <rect x="4" y="3" width="16" height="18" />
+                        <line x1="8" y1="7" x2="10" y2="7" />
+                        <line x1="14" y1="7" x2="16" y2="7" />
+                        <line x1="8" y1="11" x2="10" y2="11" />
+                        <line x1="14" y1="11" x2="16" y2="11" />
+                        <line x1="8" y1="15" x2="10" y2="15" />
+                        <line x1="14" y1="15" x2="16" y2="15" />
+                        <path d="M10 21 V18 H14 V21" />
+                      </svg>
+                      <div class="profile-name">Company</div>
+                      <div class="profile-desc">Business, SME, commercial site</div>
+                    </div>
+                  </label>
+                  <label class="profile-card" data-profile="organization">
+                    <input type="radio" name="profile" value="organization" />
+                    <div class="profile-card-inner">
+                      <svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true">
+                        <polygon points="12 3 21 8 3 8" />
+                        <line x1="3" y1="10" x2="21" y2="10" />
+                        <line x1="6" y1="10" x2="6" y2="18" />
+                        <line x1="10" y1="10" x2="10" y2="18" />
+                        <line x1="14" y1="10" x2="14" y2="18" />
+                        <line x1="18" y1="10" x2="18" y2="18" />
+                        <line x1="3" y1="20" x2="21" y2="20" />
+                      </svg>
+                      <div class="profile-name">Organization</div>
+                      <div class="profile-desc">Public / non-profit / institution</div>
+                    </div>
+                  </label>
+                </div>
+
+                <div class="step-actions">
+                  <button class="btn btn-primary" data-action="next">Continue</button>
+                </div>
+              </div>
+            </section>
+
+            <!-- Step 2: Electricity demand (profile-specific) -->
+            <section class="step" data-step="demand">
+              <div class="step-header" role="button" tabindex="0" aria-expanded="false">
+                <span class="step-bullet"></span>
+                <span class="step-heading">
+                  <span class="step-title">Electricity demand</span>
+                </span>
+                <span class="step-spacer"></span>
+                <button type="button" class="help-btn" aria-label="Toggle help" aria-expanded="true">
+                  <svg class="icon icon-solid" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 4.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5Zm1.25 11h-2.5a.75.75 0 0 1 0-1.5h.5v-4h-.5a.75.75 0 0 1 0-1.5h1.5a.75.75 0 0 1 .75.75v4.75h.25a.75.75 0 0 1 0 1.5Z" fill="currentColor" stroke="none"/>
+                  </svg>
+                </button>
+                <span class="step-chevron"></span>
+              </div>
+              <div class="step-body">
+                <div class="help-block" data-help="private">
+                  Specify your personal electricity demand. The calculated demand
+                  is automatically adjusted to your inputs. If you know your
+                  exact demand, type it directly into the field.
+                </div>
+                <div class="help-block" data-help="company" hidden>
+                  Specify your company's electricity demand. The estimate is
+                  derived from your business profile, employees and operating
+                  hours. You may also enter the value directly.
+                </div>
+                <div class="help-block" data-help="organization" hidden>
+                  Specify the organization's electricity demand. The estimate
+                  reflects building type, occupancy and operating days per year.
+                  You may also enter the value directly.
+                </div>
+
+                <!-- PRIVATE inputs -->
+                <div class="profile-inputs" data-for="private">
+                  <div class="row">
+                    <label class="field-label">Household size</label>
+                  </div>
+                  <div class="row">
+                    <input
+                      type="range"
+                      min="1"
+                      max="6"
+                      value="3"
+                      class="slider"
+                      id="household-size"
+                    />
+                    <output for="household-size" class="slider-value">3</output>
+                  </div>
+                  <div class="row check">
+                    <label><input type="checkbox" id="heat-pump" /> Heat pump available</label>
+                  </div>
+                  <div class="row check">
+                    <label><input type="checkbox" id="e-car" /> E-car available</label>
+                  </div>
+                </div>
+
+                <!-- COMPANY inputs -->
+                <div class="profile-inputs" data-for="company" hidden>
+                  <div class="row">
+                    <label class="field-label" for="company-type">Business type</label>
+                    <select id="company-type" class="select">
+                      <option value="office">Office</option>
+                      <option value="retail">Retail / shop</option>
+                      <option value="manufacturing">Manufacturing</option>
+                      <option value="hospitality">Hospitality</option>
+                      <option value="warehouse">Warehouse / logistics</option>
+                    </select>
+                  </div>
+                  <div class="row">
+                    <label class="field-label">Employees</label>
+                  </div>
+                  <div class="row">
+                    <input
+                      type="range"
+                      min="1"
+                      max="250"
+                      value="20"
+                      class="slider"
+                      id="employees"
+                    />
+                    <output for="employees" class="slider-value">20</output>
+                  </div>
+                  <div class="row">
+                    <label class="field-label">Operating hours / week</label>
+                  </div>
+                  <div class="row">
+                    <input
+                      type="range"
+                      min="20"
+                      max="168"
+                      value="50"
+                      class="slider"
+                      id="operating-hours"
+                    />
+                    <output for="operating-hours" class="slider-value">50</output>
+                  </div>
+                  <div class="row check">
+                    <label><input type="checkbox" id="company-cooling" /> Server room / cooling load</label>
+                  </div>
+                  <div class="row check">
+                    <label><input type="checkbox" id="company-fleet" /> EV fleet charging</label>
+                  </div>
+                </div>
+
+                <!-- ORGANIZATION inputs -->
+                <div class="profile-inputs" data-for="organization" hidden>
+                  <div class="row">
+                    <label class="field-label" for="org-type">Building type</label>
+                    <select id="org-type" class="select">
+                      <option value="school">School</option>
+                      <option value="hospital">Hospital / care</option>
+                      <option value="municipal">Municipal building</option>
+                      <option value="cultural">Cultural / sports facility</option>
+                    </select>
+                  </div>
+                  <div class="row">
+                    <label class="field-label">Daily occupancy</label>
+                  </div>
+                  <div class="row">
+                    <input
+                      type="range"
+                      min="10"
+                      max="2000"
+                      value="300"
+                      class="slider"
+                      id="occupancy"
+                    />
+                    <output for="occupancy" class="slider-value">300</output>
+                  </div>
+                  <div class="row">
+                    <label class="field-label">Operating days / year</label>
+                  </div>
+                  <div class="row">
+                    <input
+                      type="range"
+                      min="100"
+                      max="365"
+                      value="220"
+                      class="slider"
+                      id="operating-days"
+                    />
+                    <output for="operating-days" class="slider-value">220</output>
+                  </div>
+                  <div class="row check">
+                    <label><input type="checkbox" id="org-247" /> 24/7 critical operation</label>
+                  </div>
+                </div>
+
+                <div class="row total-row">
+                  <label class="field-label strong">Calculated electricity demand</label>
+                  <div class="input-with-suffix">
+                    <input type="number" step="100" id="demand-total" value="3900" />
+                    <span class="suffix">kWh/year</span>
+                  </div>
+                </div>
+
+                <div class="step-actions">
+                  <button class="btn btn-secondary" data-action="prev">Back</button>
+                  <button class="btn btn-primary" data-action="next">Continue</button>
+                </div>
+              </div>
+            </section>
+
+            <!-- Step 3: Self-consumption -->
+            <section class="step" data-step="self">
+              <div class="step-header" role="button" tabindex="0" aria-expanded="false">
+                <span class="step-bullet"></span>
+                <span class="step-heading">
+                  <span class="step-title">Self-consumption</span>
+                </span>
+                <span class="step-spacer"></span>
+                <button type="button" class="help-btn" aria-label="Toggle help" aria-expanded="true">
+                  <svg class="icon icon-solid" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 4.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5Zm1.25 11h-2.5a.75.75 0 0 1 0-1.5h.5v-4h-.5a.75.75 0 0 1 0-1.5h1.5a.75.75 0 0 1 .75.75v4.75h.25a.75.75 0 0 1 0 1.5Z" fill="currentColor" stroke="none"/>
+                  </svg>
+                </button>
+                <span class="step-chevron"></span>
+              </div>
+              <div class="step-body">
+                <div class="help-block">
+                  Depending on your consumption behaviour, more electricity from
+                  the solar system can be used directly. You can also specify
+                  the proportion of solar power that is consumed directly, or
+                  use predefined consumption profiles.
+                </div>
+
+                <div class="row">
+                  <label class="field-label" for="consumption-profile">Consumption profile</label>
+                  <select id="consumption-profile" class="select">
+                    <option>Select consumption profile</option>
+                    <option>Daytime-heavy</option>
+                    <option>Evening-heavy</option>
+                    <option>Balanced</option>
+                  </select>
+                </div>
+
+                <div class="row">
+                  <label class="field-label">Direct consumption</label>
+                </div>
+                <div class="row">
+                  <input
+                    type="range"
+                    min="0"
+                    max="100"
+                    value="30"
+                    class="slider"
+                    id="direct-consumption"
+                  />
+                  <output for="direct-consumption" class="slider-value">30 %</output>
+                </div>
+
+                <div class="row check">
+                  <label><input type="checkbox" id="storage" checked /> Include power storage</label>
+                </div>
+
+                <div class="row">
+                  <label class="field-label">Storage consumption</label>
+                </div>
+                <div class="row">
+                  <input
+                    type="range"
+                    min="0"
+                    max="100"
+                    value="30"
+                    class="slider"
+                    id="storage-consumption"
+                  />
+                  <output for="storage-consumption" class="slider-value">30 %</output>
+                </div>
+
+                <div class="row total-row">
+                  <label class="field-label">Storage capacity</label>
+                  <div class="input-with-suffix">
+                    <input type="number" id="storage-capacity" value="10" />
+                    <span class="suffix">kWh</span>
+                  </div>
+                </div>
+
+                <div class="step-actions">
+                  <button class="btn btn-secondary" data-action="prev">Back</button>
+                  <button class="btn btn-primary" data-action="next">Continue</button>
+                </div>
+              </div>
+            </section>
+
+            <!-- Step 4: Energy costs (profile-specific tariff label) -->
+            <section class="step" data-step="costs">
+              <div class="step-header" role="button" tabindex="0" aria-expanded="false">
+                <span class="step-bullet"></span>
+                <span class="step-heading">
+                  <span class="step-title">Energy costs</span>
+                </span>
+                <span class="step-spacer"></span>
+                <button type="button" class="help-btn" aria-label="Toggle help" aria-expanded="true">
+                  <svg class="icon icon-solid" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 4.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5Zm1.25 11h-2.5a.75.75 0 0 1 0-1.5h.5v-4h-.5a.75.75 0 0 1 0-1.5h1.5a.75.75 0 0 1 .75.75v4.75h.25a.75.75 0 0 1 0 1.5Z" fill="currentColor" stroke="none"/>
+                  </svg>
+                </button>
+                <span class="step-chevron"></span>
+              </div>
+              <div class="step-body">
+                <div class="help-block" data-help="private">
+                  Enter your household energy purchase price and feed-in tariff.
+                </div>
+                <div class="help-block" data-help="company" hidden>
+                  Enter your commercial electricity tariff and feed-in remuneration.
+                  Companies can usually deduct VAT from the purchase price.
+                </div>
+                <div class="help-block" data-help="organization" hidden>
+                  Enter the organization's negotiated tariff and feed-in remuneration.
+                  Public buyers may have framework agreements available.
+                </div>
+
+                <div class="row total-row">
+                  <label class="field-label" data-label="private">Purchase costs per kWh</label>
+                  <label class="field-label" data-label="company" hidden>Commercial tariff per kWh (excl. VAT)</label>
+                  <label class="field-label" data-label="organization" hidden>Framework tariff per kWh</label>
+                  <div class="input-with-suffix">
+                    <input type="number" step="0.01" id="cost-per-kwh" value="0.32" />
+                    <span class="suffix">€/kWh</span>
+                  </div>
+                </div>
+
+                <div class="row total-row">
+                  <label class="field-label">Feed-in remuneration</label>
+                  <div class="input-with-suffix">
+                    <input type="number" step="0.01" id="feed-in" value="0.082" />
+                    <span class="suffix">€/kWh</span>
+                  </div>
+                </div>
+
+                <div class="row total-row">
+                  <label class="field-label">Annual price increase</label>
+                  <div class="input-with-suffix">
+                    <input type="number" step="0.1" id="price-increase" value="3.0" />
+                    <span class="suffix">%</span>
+                  </div>
+                </div>
+
+                <div class="step-actions">
+                  <button class="btn btn-secondary" data-action="prev">Back</button>
+                  <button class="btn btn-primary" data-action="next">Continue</button>
+                </div>
+              </div>
+            </section>
+
+            <!-- Step 5: Financing -->
+            <section class="step" data-step="financing">
+              <div class="step-header" role="button" tabindex="0" aria-expanded="false">
+                <span class="step-bullet"></span>
+                <span class="step-heading">
+                  <span class="step-title">Financing</span>
+                </span>
+                <span class="step-spacer"></span>
+                <button type="button" class="help-btn" aria-label="Toggle help" aria-expanded="true">
+                  <svg class="icon icon-solid" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 4.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5Zm1.25 11h-2.5a.75.75 0 0 1 0-1.5h.5v-4h-.5a.75.75 0 0 1 0-1.5h1.5a.75.75 0 0 1 .75.75v4.75h.25a.75.75 0 0 1 0 1.5Z" fill="currentColor" stroke="none"/>
+                  </svg>
+                </button>
+                <span class="step-chevron"></span>
+              </div>
+              <div class="step-body">
+                <div class="help-block" data-help="private">
+                  Choose whether to finance the system. Enter equity capital,
+                  duration and interest rate.
+                </div>
+                <div class="help-block" data-help="company" hidden>
+                  Companies often use leasing or commercial loans. Enter equity,
+                  duration and effective interest rate.
+                </div>
+                <div class="help-block" data-help="organization" hidden>
+                  Public organizations may use municipal financing or grants.
+                  Enter equity capital, duration and interest rate.
+                </div>
+
+                <div class="row check">
+                  <label><input type="checkbox" id="financing-on" checked /> Use financing</label>
+                </div>
+
+                <!-- Profile-specific extra fields -->
+                <div class="profile-inputs" data-for="company" hidden>
+                  <div class="row total-row">
+                    <label class="field-label">Tax rate</label>
+                    <div class="input-with-suffix">
+                      <input type="number" id="tax-rate" value="22" />
+                      <span class="suffix">%</span>
+                    </div>
+                  </div>
+                  <div class="row check">
+                    <label><input type="checkbox" id="leasing" /> Leasing instead of loan</label>
+                  </div>
+                </div>
+
+                <div class="profile-inputs" data-for="organization" hidden>
+                  <div class="row total-row">
+                    <label class="field-label">Public grant</label>
+                    <div class="input-with-suffix">
+                      <input type="number" id="grant" value="0" />
+                      <span class="suffix">€</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="row total-row">
+                  <label class="field-label">Investment costs</label>
+                  <div class="input-with-suffix">
+                    <input type="number" id="investment" value="256648" />
+                    <span class="suffix">€</span>
+                  </div>
+                </div>
+
+                <div class="row total-row">
+                  <label class="field-label">Equity capital</label>
+                  <div class="input-with-suffix">
+                    <input type="number" id="equity" value="3000" />
+                    <span class="suffix">€</span>
+                  </div>
+                </div>
+
+                <div class="row total-row">
+                  <label class="field-label">Duration</label>
+                  <div class="input-with-suffix">
+                    <input type="number" id="duration" value="10" />
+                    <span class="suffix">years</span>
+                  </div>
+                </div>
+
+                <div class="row total-row">
+                  <label class="field-label">Interest rate</label>
+                  <div class="input-with-suffix">
+                    <input type="number" step="0.1" id="interest" value="4" />
+                    <span class="suffix">%</span>
+                  </div>
+                </div>
+
+                <div class="step-actions">
+                  <button class="btn btn-secondary" data-action="prev">Back</button>
+                  <button class="btn btn-primary" data-action="finish">Calculate</button>
+                </div>
+              </div>
+            </section>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
